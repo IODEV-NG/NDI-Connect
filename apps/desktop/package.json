@@ -1,0 +1,109 @@
+{
+  "name": "@iodev/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "IODEV NDI Connect desktop receiver",
+  "productName": "IODEV NDI Connect",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "pack": "electron-builder",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.preload.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "node --test src/test/*.test.ts",
+    "test:unit": "node ../../scripts/run-unit-tests.mjs --tsconfig src/test/unit/tsconfig.json src/test/unit/*.test.ts src/test/unit/*.test.tsx",
+    "typecheck:unit": "tsc --noEmit -p src/test/unit/tsconfig.json",
+    "clean": "rimraf dist out",
+    "package:dir": "electron-builder --dir --publish never",
+    "package:win": "electron-builder --win nsis zip --x64 --publish never",
+    "package:win:dir": "electron-builder --win dir --x64 --publish never"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@iodev/shared": "workspace:*",
+    "@iodev/signaling": "workspace:*",
+    "ws": "^8.18.0",
+    "electron-log": "^5.2.0",
+    "electron-store": "^10.0.0",
+    "electron-updater": "^6.3.0",
+    "portfinder": "^1.0.38"
+  },
+  "devDependencies": {
+    "electron": "^45.0.0",
+    "electron-vite": "^6.0.0",
+    "electron-builder": "^26.0.0",
+    "typescript": "^5.6.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "@electron/notarize": "3.1.2",
+    "rimraf": "^6.0.0"
+  },
+  "build": {
+    "appId": "ng.iodev.ndiconnect",
+    "productName": "IODEV NDI Connect",
+    "copyright": "Copyright \u00a9 IODEV-NG",
+    "directories": {
+      "output": "release",
+      "buildResources": "build-resources"
+    },
+    "files": [
+      "out/**/*",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "../mobile/dist",
+        "to": "mobile",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "npmRebuild": false,
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg"
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build-resources/icon.ico",
+      "artifactName": "NDI-Connect-${version}-win-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "IODEV NDI Connect",
+      "artifactName": "NDI-Connect-Setup-${version}-${arch}.${ext}",
+      "installerIcon": "build-resources/icon.ico",
+      "uninstallerIcon": "build-resources/icon.ico"
+    }
+  },
+  "author": "IODEV-NG"
+}

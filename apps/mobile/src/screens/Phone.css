@@ -1,0 +1,292 @@
+/* Phone camera UI. Large targets, high contrast, safe-area aware. */
+:root {
+  --p-bg: #07090c;
+  --p-surface: #12161c;
+  --p-border: #29303b;
+  --p-text: #f2f4f8;
+  --p-muted: #9aa4b2;
+  --p-accent: #4ea1ff;
+  --p-ok: #3fb67a;
+  --p-warn: #e0a62a;
+  --p-bad: #ea5455;
+  --p-live: #e5484d;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  height: 100dvh;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  overflow-y: auto;
+}
+.phone--center {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.phone-brand {
+  color: var(--p-muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.phone-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+}
+.phone-text {
+  margin: 0;
+  color: var(--p-muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.phone-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.phone-label {
+  color: var(--p-muted);
+  font-size: 14px;
+}
+.phone-input {
+  min-height: 52px;
+  padding: 0 14px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 10px;
+  color: var(--p-text);
+  font-size: 18px;
+}
+.phone-input:focus-visible,
+.phone-btn:focus-visible,
+.phone-chip:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 2px;
+}
+
+.phone-banner {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--p-border);
+  border-radius: 10px;
+  background: var(--p-surface);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.phone-banner p {
+  margin: 6px 0 10px;
+}
+.phone-banner--warn {
+  border-color: #6b5420;
+  color: #f0c866;
+}
+.phone-banner--bad {
+  border-color: #6b2c2d;
+  color: #ff9a9b;
+}
+
+.phone-btn {
+  min-height: 56px;
+  padding: 0 20px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 12px;
+  color: var(--p-text);
+  font-size: 17px;
+  font-weight: 600;
+}
+.phone-btn:disabled {
+  opacity: 0.45;
+}
+.phone-btn--primary {
+  background: var(--p-accent);
+  border-color: var(--p-accent);
+  color: #04101f;
+}
+.phone-btn--secondary {
+  flex: 0 0 auto;
+}
+.phone-btn--stop {
+  flex: 1;
+  background: var(--p-live);
+  border-color: var(--p-live);
+  color: #fff;
+}
+.phone-btn--armed {
+  background: #fff;
+  color: var(--p-live);
+}
+.phone-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--p-muted);
+  min-height: 44px;
+}
+.phone-btn--inline {
+  min-height: 40px;
+  margin-left: 10px;
+  font-size: 15px;
+}
+
+.phone-status-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--p-muted);
+}
+.phone-status-dot--ok {
+  background: var(--p-ok);
+}
+.phone-status-dot--bad {
+  background: var(--p-bad);
+}
+
+/* ---- camera stage ---- */
+.phone--stage {
+  gap: 10px;
+  padding: max(8px, env(safe-area-inset-top)) 8px max(12px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+.phone-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.phone-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: #000;
+}
+.phone--reconnecting .phone-video {
+  filter: brightness(0.35);
+}
+.phone-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(rgba(0, 0, 0, 0.75), transparent);
+  font-size: 15px;
+}
+.phone-bar-cam {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.phone-bar-state {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--p-ok);
+  color: #04140c;
+  font-weight: 700;
+  font-size: 13px;
+}
+.phone-bar--live .phone-bar-state {
+  background: var(--p-live);
+  color: #fff;
+}
+.phone-bar--reconnecting .phone-bar-state {
+  background: var(--p-warn);
+  color: #1a1203;
+}
+.phone-bar-side {
+  margin-left: auto;
+  color: #d0d6df;
+}
+
+.phone-live {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.78);
+  border: 2px solid var(--p-live);
+}
+.phone-live--connecting {
+  border-color: var(--p-warn);
+}
+.phone-live--stalled,
+.phone-live--failed {
+  border-color: var(--p-bad);
+  background: rgba(40, 0, 0, 0.88);
+}
+.phone-live-head {
+  font-size: 18px;
+}
+.phone-live-detail,
+.phone-live-quality {
+  color: #d0d6df;
+  font-size: 15px;
+}
+
+.phone-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+}
+
+.phone-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.phone-actions {
+  display: flex;
+  gap: 10px;
+}
+.phone-actions .phone-btn--primary {
+  flex: 1;
+}
+.phone-quality {
+  display: flex;
+  gap: 8px;
+}
+.phone-chip {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-height: 48px;
+  padding: 6px 4px;
+  background: var(--p-surface);
+  border: 1px solid var(--p-border);
+  border-radius: 10px;
+  color: var(--p-text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.phone-chip small {
+  color: var(--p-muted);
+  font-weight: 400;
+  font-size: 12px;
+}
+.phone-chip--on {
+  border-color: var(--p-accent);
+  box-shadow: inset 0 0 0 1px var(--p-accent);
+}

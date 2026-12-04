@@ -1,0 +1,72 @@
+.camera-switch {
+  position: absolute;
+  top: 120px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.camera-preview-container:hover .camera-switch,
+.camera-switch:focus {
+  opacity: 1;
+}
+
+.camera-switch:hover {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.camera-switch svg {
+  width: 14px;
+  height: 14px;
+}
+
+.camera-switch--disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.device-selector-trigger {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  backdrop-filter: blur(4px);
+  z-index: 10;
+}
+
+.camera-preview-container:hover .device-selector-trigger,
+.device-selector-trigger:focus {
+  opacity: 1;
+}
+
+.device-selector-trigger:hover {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.device-selector-trigger svg {
+  width: 14px;
+  height: 14px;
+}

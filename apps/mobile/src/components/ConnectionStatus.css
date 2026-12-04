@@ -1,0 +1,83 @@
+.connection-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.connection-status--sm {
+  padding: 4px 8px;
+  font-size: 0.625rem;
+}
+
+.connection-status--sm .connection-status__dot {
+  width: 5px;
+  height: 5px;
+}
+
+.connection-status--md {
+  padding: 6px 12px;
+  font-size: 0.75rem;
+}
+
+.connection-status--md .connection-status__dot {
+  width: 7px;
+  height: 7px;
+}
+
+.connection-status__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  transition: background-color 0.2s ease;
+}
+
+.connection-status--idle .connection-status__dot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.connection-status--pairing .connection-status__dot {
+  background: #f59e0b;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.connection-status--paired .connection-status__dot {
+  background: #22c55e;
+}
+
+.connection-status--connecting .connection-status__dot {
+  background: #f59e0b;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.connection-status--connected .connection-status__dot {
+  background: #3b82f6;
+}
+
+.connection-status--sending .connection-status__dot {
+  background: #ef4444;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.connection-status--error .connection-status__dot {
+  background: #ef4444;
+}
+
+.connection-status__label {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}

@@ -1,0 +1,991 @@
+{
+  "startedAt": "2026-11-22T07:15:25.475Z",
+  "scenarios": {
+    "serving": {
+      "checks": [
+        {
+          "name": "desktop serves the mobile app over HTTP with a normal browser Host header",
+          "pass": true
+        },
+        {
+          "name": "desktop serves /ice-config",
+          "pass": true
+        }
+      ]
+    },
+    "fiveStreams": {
+      "checks": [
+        {
+          "name": "desktop reports 5 / 5 cameras",
+          "pass": true,
+          "detail": "5 / 5"
+        },
+        {
+          "name": "five distinct phone identities",
+          "pass": true
+        },
+        {
+          "name": "five independent peer connections reached 'connected'",
+          "pass": true,
+          "detail": [
+            "connected",
+            "connected",
+            "connected",
+            "connected",
+            "connected"
+          ]
+        },
+        {
+          "name": "ICE connected on all five",
+          "pass": true,
+          "detail": [
+            "connected",
+            "connected",
+            "connected",
+            "connected",
+            "connected"
+          ]
+        },
+        {
+          "name": "every camera decoded new frames during a 6 s window (>= 60 each)",
+          "pass": true,
+          "detail": [
+            116,
+            116,
+            116,
+            115,
+            114
+          ]
+        },
+        {
+          "name": "every camera has a real resolution",
+          "pass": true,
+          "detail": [
+            "640x360",
+            "640x360",
+            "640x360",
+            "640x360",
+            "640x360"
+          ]
+        },
+        {
+          "name": "every camera shows a live tile on the desktop",
+          "pass": true,
+          "detail": [
+            "live",
+            "live",
+            "live",
+            "live",
+            "live"
+          ]
+        },
+        {
+          "name": "five camera tiles (no duplicates)",
+          "pass": true
+        }
+      ],
+      "measured": {
+        "cam-fc27a4a528f9": {
+          "framesDecoded": 840,
+          "delta": 116,
+          "fpsObserved": 19.3,
+          "resolution": "640x360",
+          "bitrateKbps": 197,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-d7180d5984db": {
+          "framesDecoded": 692,
+          "delta": 116,
+          "fpsObserved": 19.3,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-6062e72c55ae": {
+          "framesDecoded": 394,
+          "delta": 116,
+          "fpsObserved": 19.3,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efb64f733da4": {
+          "framesDecoded": 278,
+          "delta": 115,
+          "fpsObserved": 19.2,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efe699f9a476": {
+          "framesDecoded": 151,
+          "delta": 114,
+          "fpsObserved": 19,
+          "resolution": "640x360",
+          "bitrateKbps": 185,
+          "connection": "connected",
+          "ice": "connected"
+        }
+      },
+      "desktopPerf": {
+        "cpuPercent": 17.9,
+        "memoryMb": 658
+      }
+    },
+    "sixthDevice": {
+      "checks": [
+        {
+          "name": "sixth phone is told all camera slots are in use",
+          "pass": true
+        },
+        {
+          "name": "desktop still shows exactly 5 cameras",
+          "pass": true
+        },
+        {
+          "name": "the five existing streams were not interrupted",
+          "pass": true,
+          "detail": [
+            58,
+            58,
+            58,
+            58,
+            58
+          ]
+        }
+      ]
+    },
+    "individualDisconnect": {
+      "checks": [
+        {
+          "name": "disconnected camera is shown as reconnecting, not removed",
+          "pass": true
+        },
+        {
+          "name": "the other four kept decoding frames during the drop",
+          "pass": true,
+          "detail": [
+            78,
+            78,
+            78,
+            78
+          ]
+        },
+        {
+          "name": "the other four peer connections stayed connected",
+          "pass": true
+        },
+        {
+          "name": "the session still counts the held slot (5 / 5)",
+          "pass": true
+        }
+      ],
+      "before": {
+        "cam-fc27a4a528f9": {
+          "framesDecoded": 1018,
+          "delta": 20,
+          "fpsObserved": 13.3,
+          "resolution": "640x360",
+          "bitrateKbps": 197,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-d7180d5984db": {
+          "framesDecoded": 870,
+          "delta": 20,
+          "fpsObserved": 13.3,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-6062e72c55ae": {
+          "framesDecoded": 572,
+          "delta": 20,
+          "fpsObserved": 13.3,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efb64f733da4": {
+          "framesDecoded": 456,
+          "delta": 20,
+          "fpsObserved": 13.3,
+          "resolution": "640x360",
+          "bitrateKbps": 197,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efe699f9a476": {
+          "framesDecoded": 329,
+          "delta": 20,
+          "fpsObserved": 13.3,
+          "resolution": "640x360",
+          "bitrateKbps": 198,
+          "connection": "connected",
+          "ice": "connected"
+        }
+      }
+    },
+    "reconnect": {
+      "checks": [
+        {
+          "name": "reloaded phone resumed with the same identity and slot",
+          "pass": true,
+          "detail": {
+            "peerId": "cam-d7180d5984db",
+            "name": "Camera",
+            "slot": 2,
+            "connection": "connected",
+            "reservedUntil": null
+          }
+        },
+        {
+          "name": "no duplicate camera tile after resume",
+          "pass": true,
+          "detail": [
+            "live",
+            "waiting",
+            "reconnecting",
+            "live",
+            "live"
+          ]
+        },
+        {
+          "name": "only five camera entries exist in the session",
+          "pass": true
+        },
+        {
+          "name": "resumed camera decodes frames again on a fresh connection",
+          "pass": true,
+          "detail": {
+            "framesDecoded": 115,
+            "delta": 94,
+            "fpsObserved": 18.8,
+            "resolution": "480x270",
+            "bitrateKbps": 181,
+            "connection": "connected",
+            "ice": "connected"
+          }
+        },
+        {
+          "name": "the three untouched cameras kept streaming throughout",
+          "pass": true,
+          "detail": [
+            94,
+            94,
+            94
+          ]
+        }
+      ]
+    },
+    "slotReuse": {
+      "checks": [
+        {
+          "name": "after 30 s the dropped camera's slot was released (4 / 5)",
+          "pass": true,
+          "detail": "4 / 5"
+        },
+        {
+          "name": "a new phone took the freed slot (CAM 3)",
+          "pass": true,
+          "detail": {
+            "peerId": "cam-87e382863eef",
+            "name": "Camera",
+            "slot": 3,
+            "connection": "connected",
+            "reservedUntil": null
+          }
+        },
+        {
+          "name": "all five cameras decode frames at the end",
+          "pass": true,
+          "detail": [
+            97,
+            97,
+            97,
+            97,
+            97
+          ]
+        }
+      ]
+    },
+    "final": {
+      "checks": [],
+      "perCamera": {
+        "cam-fc27a4a528f9": {
+          "framesDecoded": 1956,
+          "delta": 97,
+          "fpsObserved": 19.4,
+          "resolution": "640x360",
+          "bitrateKbps": 216,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-d7180d5984db": {
+          "framesDecoded": 804,
+          "delta": 97,
+          "fpsObserved": 19.4,
+          "resolution": "640x360",
+          "bitrateKbps": 216,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efb64f733da4": {
+          "framesDecoded": 1393,
+          "delta": 97,
+          "fpsObserved": 19.4,
+          "resolution": "640x360",
+          "bitrateKbps": 215,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-efe699f9a476": {
+          "framesDecoded": 1268,
+          "delta": 97,
+          "fpsObserved": 19.4,
+          "resolution": "640x360",
+          "bitrateKbps": 216,
+          "connection": "connected",
+          "ice": "connected"
+        },
+        "cam-87e382863eef": {
+          "framesDecoded": 117,
+          "delta": 97,
+          "fpsObserved": 19.4,
+          "resolution": "640x360",
+          "bitrateKbps": 216,
+          "connection": "connected",
+          "ice": "connected"
+        }
+      },
+      "desktopPerf": {
+        "cpuPercent": 19.4,
+        "memoryMb": 692
+      },
+      "statusbar": "Running with warnings 5 live · 5 / 5 connected ⚠ Software video decoding with several cameras — watch CPU load (+1 more) In 1.1 Mbps CPU 19% · 697 MB Decoding: software"
+    }
+  },
+  "notes": [],
+  "pass": true,
+  "earlyDumps": [
+    {
+      "name": "cam3",
+      "desktopStuck": [
+        {
+          "pc": {
+            "log": [
+              "+5ms sig:have-remote-offer",
+              "+12ms sig:stable",
+              "+14ms gather:gathering",
+              "+16ms localcand:host/udp",
+              "+85ms ice:checking",
+              "+86ms conn:connecting",
+              "+136ms localcand:host/tcp",
+              "+182ms localcand:srflx/udp",
+              "+184ms gather:complete",
+              "+184ms localcand:end"
+            ],
+            "localUfrag": "xu3+",
+            "remoteUfrag": "zdWY",
+            "connection": "connecting",
+            "ice": "checking",
+            "gathering": "complete",
+            "signaling": "stable",
+            "rows": [
+              {
+                "type": "candidate-pair",
+                "id": "CPJJGrXlLz_0cOnJ/wN",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 28,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "IJJGrXlLz",
+                "remoteCandidateId": "I0cOnJ/wN"
+              },
+              {
+                "type": "candidate-pair",
+                "id": "CPJJGrXlLz_Sw6V4qTv",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 26,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "IJJGrXlLz",
+                "remoteCandidateId": "ISw6V4qTv"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "I0cOnJ/wN",
+                "address": "192.168.0.15",
+                "port": 52169,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "local-candidate",
+                "id": "I7CsIcgFg",
+                "address": "102.91.92.62",
+                "port": 32509,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "local-candidate",
+                "id": "IJJGrXlLz",
+                "address": "192.168.0.15",
+                "port": 60019,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "ISw6V4qTv",
+                "address": "102.91.92.62",
+                "port": 48052,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "local-candidate",
+                "id": "Ii6mNdn/8",
+                "address": "192.168.0.15",
+                "port": 9,
+                "protocol": "tcp",
+                "candidateType": "host"
+              },
+              {
+                "type": "transport",
+                "id": "T01",
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "dtlsState": "new",
+                "iceState": "checking"
+              }
+            ]
+          },
+          "index": 2
+        }
+      ],
+      "phone": [
+        {
+          "log": [
+            "+37ms sig:have-local-offer",
+            "+101ms gather:gathering",
+            "+133ms localcand:host/udp",
+            "+150ms sig:stable",
+            "+151ms ice:checking",
+            "+152ms conn:connecting",
+            "+155ms localcand:host/tcp",
+            "+298ms localcand:srflx/udp",
+            "+298ms gather:complete",
+            "+298ms localcand:end"
+          ],
+          "localUfrag": "zdWY",
+          "remoteUfrag": "xu3+",
+          "connection": "connecting",
+          "ice": "checking",
+          "gathering": "complete",
+          "signaling": "stable",
+          "rows": [
+            {
+              "type": "candidate-pair",
+              "id": "CP1NOB3U+n_M59MBp1j",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 26,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "I1NOB3U+n",
+              "remoteCandidateId": "IM59MBp1j"
+            },
+            {
+              "type": "candidate-pair",
+              "id": "CP1NOB3U+n_vna3ecsy",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 28,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "I1NOB3U+n",
+              "remoteCandidateId": "Ivna3ecsy"
+            },
+            {
+              "type": "local-candidate",
+              "id": "I1NOB3U+n",
+              "address": "192.168.0.15",
+              "port": 52169,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "local-candidate",
+              "id": "I3cFI39k1",
+              "address": "192.168.0.15",
+              "port": 9,
+              "protocol": "tcp",
+              "candidateType": "host"
+            },
+            {
+              "type": "local-candidate",
+              "id": "IAGpFM9Uh",
+              "address": "102.91.92.62",
+              "port": 48052,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "IM59MBp1j",
+              "address": "102.91.92.62",
+              "port": 32509,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "Ivna3ecsy",
+              "address": "192.168.0.15",
+              "port": 60019,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "transport",
+              "id": "T01",
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "dtlsState": "new",
+              "iceState": "checking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cam4",
+      "desktopStuck": [
+        {
+          "pc": {
+            "log": [
+              "+17ms sig:have-remote-offer",
+              "+23ms sig:stable",
+              "+25ms gather:gathering",
+              "+26ms ice:checking",
+              "+26ms localcand:host/udp",
+              "+29ms conn:connecting",
+              "+138ms localcand:host/tcp",
+              "+297ms localcand:srflx/udp",
+              "+297ms gather:complete",
+              "+297ms localcand:end"
+            ],
+            "localUfrag": "rXlH",
+            "remoteUfrag": "gAs6",
+            "connection": "connecting",
+            "ice": "checking",
+            "gathering": "complete",
+            "signaling": "stable",
+            "rows": [
+              {
+                "type": "candidate-pair",
+                "id": "CPUfpHqdu4_ELe+DPyQ",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 30,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "IUfpHqdu4",
+                "remoteCandidateId": "IELe+DPyQ"
+              },
+              {
+                "type": "candidate-pair",
+                "id": "CPUfpHqdu4_pCN6W+0b",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 26,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "IUfpHqdu4",
+                "remoteCandidateId": "IpCN6W+0b"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "IELe+DPyQ",
+                "address": "192.168.0.15",
+                "port": 61911,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "local-candidate",
+                "id": "IUfpHqdu4",
+                "address": "192.168.0.15",
+                "port": 56393,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "local-candidate",
+                "id": "IlMGDf1yn",
+                "address": "102.91.92.62",
+                "port": 5745,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "local-candidate",
+                "id": "ImxNvA7X2",
+                "address": "192.168.0.15",
+                "port": 9,
+                "protocol": "tcp",
+                "candidateType": "host"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "IpCN6W+0b",
+                "address": "102.91.92.62",
+                "port": 48450,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "transport",
+                "id": "T01",
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "dtlsState": "new",
+                "iceState": "checking"
+              }
+            ]
+          },
+          "index": 3
+        }
+      ],
+      "phone": [
+        {
+          "log": [
+            "+11ms sig:have-local-offer",
+            "+12ms gather:gathering",
+            "+14ms localcand:host/udp",
+            "+59ms sig:stable",
+            "+61ms ice:checking",
+            "+61ms conn:connecting",
+            "+134ms localcand:host/tcp",
+            "+319ms localcand:srflx/udp",
+            "+320ms gather:complete",
+            "+320ms localcand:end"
+          ],
+          "localUfrag": "gAs6",
+          "remoteUfrag": "rXlH",
+          "connection": "connecting",
+          "ice": "checking",
+          "gathering": "complete",
+          "signaling": "stable",
+          "rows": [
+            {
+              "type": "candidate-pair",
+              "id": "CPCojJvgTk_LnkxdIgl",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 26,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "ICojJvgTk",
+              "remoteCandidateId": "ILnkxdIgl"
+            },
+            {
+              "type": "candidate-pair",
+              "id": "CPCojJvgTk_w7j4hcvq",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 30,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "ICojJvgTk",
+              "remoteCandidateId": "Iw7j4hcvq"
+            },
+            {
+              "type": "local-candidate",
+              "id": "I5yY841lt",
+              "address": "192.168.0.15",
+              "port": 9,
+              "protocol": "tcp",
+              "candidateType": "host"
+            },
+            {
+              "type": "local-candidate",
+              "id": "ICojJvgTk",
+              "address": "192.168.0.15",
+              "port": 61911,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "local-candidate",
+              "id": "IL9Dg6mfx",
+              "address": "102.91.92.62",
+              "port": 48450,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "ILnkxdIgl",
+              "address": "102.91.92.62",
+              "port": 5745,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "Iw7j4hcvq",
+              "address": "192.168.0.15",
+              "port": 56393,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "transport",
+              "id": "T01",
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "dtlsState": "new",
+              "iceState": "checking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cam5",
+      "desktopStuck": [
+        {
+          "pc": {
+            "log": [
+              "+8ms sig:have-remote-offer",
+              "+23ms sig:stable",
+              "+25ms gather:gathering",
+              "+26ms localcand:host/udp",
+              "+34ms ice:checking",
+              "+34ms conn:connecting",
+              "+147ms localcand:host/tcp",
+              "+183ms localcand:srflx/udp",
+              "+183ms gather:complete",
+              "+183ms localcand:end"
+            ],
+            "localUfrag": "7lMY",
+            "remoteUfrag": "I5+G",
+            "connection": "connecting",
+            "ice": "checking",
+            "gathering": "complete",
+            "signaling": "stable",
+            "rows": [
+              {
+                "type": "candidate-pair",
+                "id": "CPel9NKNFW_oXgLnrVP",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 29,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "Iel9NKNFW",
+                "remoteCandidateId": "IoXgLnrVP"
+              },
+              {
+                "type": "candidate-pair",
+                "id": "CPel9NKNFW_rVA8XVuO",
+                "state": "in-progress",
+                "nominated": false,
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "requestsSent": 27,
+                "responsesReceived": 0,
+                "requestsReceived": 0,
+                "localCandidateId": "Iel9NKNFW",
+                "remoteCandidateId": "IrVA8XVuO"
+              },
+              {
+                "type": "local-candidate",
+                "id": "I8RsSfnGF",
+                "address": "192.168.0.15",
+                "port": 9,
+                "protocol": "tcp",
+                "candidateType": "host"
+              },
+              {
+                "type": "local-candidate",
+                "id": "IIxmr6VOY",
+                "address": "102.91.92.62",
+                "port": 48053,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "local-candidate",
+                "id": "Iel9NKNFW",
+                "address": "192.168.0.15",
+                "port": 55631,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "IoXgLnrVP",
+                "address": "192.168.0.15",
+                "port": 54159,
+                "protocol": "udp",
+                "candidateType": "host"
+              },
+              {
+                "type": "remote-candidate",
+                "id": "IrVA8XVuO",
+                "address": "102.91.92.62",
+                "port": 48452,
+                "protocol": "udp",
+                "candidateType": "srflx"
+              },
+              {
+                "type": "transport",
+                "id": "T01",
+                "bytesSent": 0,
+                "bytesReceived": 0,
+                "dtlsState": "new",
+                "iceState": "checking"
+              }
+            ]
+          },
+          "index": 5
+        }
+      ],
+      "phone": [
+        {
+          "log": [
+            "+12ms sig:have-local-offer",
+            "+16ms gather:gathering",
+            "+49ms localcand:host/udp",
+            "+59ms sig:stable",
+            "+60ms ice:checking",
+            "+62ms conn:connecting",
+            "+136ms localcand:host/tcp",
+            "+202ms localcand:srflx/udp",
+            "+203ms gather:complete",
+            "+203ms localcand:end"
+          ],
+          "localUfrag": "I5+G",
+          "remoteUfrag": "7lMY",
+          "connection": "connecting",
+          "ice": "checking",
+          "gathering": "complete",
+          "signaling": "stable",
+          "rows": [
+            {
+              "type": "candidate-pair",
+              "id": "CPa3haQS13_7U27FKEX",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 29,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "Ia3haQS13",
+              "remoteCandidateId": "I7U27FKEX"
+            },
+            {
+              "type": "candidate-pair",
+              "id": "CPa3haQS13_8dHLcKb8",
+              "state": "in-progress",
+              "nominated": false,
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "requestsSent": 27,
+              "responsesReceived": 0,
+              "requestsReceived": 0,
+              "localCandidateId": "Ia3haQS13",
+              "remoteCandidateId": "I8dHLcKb8"
+            },
+            {
+              "type": "local-candidate",
+              "id": "I/YcV7uW0",
+              "address": "192.168.0.15",
+              "port": 9,
+              "protocol": "tcp",
+              "candidateType": "host"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "I7U27FKEX",
+              "address": "192.168.0.15",
+              "port": 55631,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "remote-candidate",
+              "id": "I8dHLcKb8",
+              "address": "102.91.92.62",
+              "port": 48053,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "local-candidate",
+              "id": "I8x3ZDHVC",
+              "address": "102.91.92.62",
+              "port": 48452,
+              "protocol": "udp",
+              "candidateType": "srflx"
+            },
+            {
+              "type": "local-candidate",
+              "id": "Ia3haQS13",
+              "address": "192.168.0.15",
+              "port": 54159,
+              "protocol": "udp",
+              "candidateType": "host"
+            },
+            {
+              "type": "transport",
+              "id": "T01",
+              "bytesSent": 0,
+              "bytesReceived": 0,
+              "dtlsState": "new",
+              "iceState": "checking"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-22T07:17:15.939Z",
+  "environment": {
+    "platform": "darwin",
+    "node": "v26.5.0",
+    "cpuModel": "Intel(R) Core(TM) i7-4578U CPU @ 3.00GHz",
+    "note": "Simulated phones: Chromium fake camera, loopback network, same computer. NOT physical Android devices; NOT a Wi-Fi test."
+  }
+}

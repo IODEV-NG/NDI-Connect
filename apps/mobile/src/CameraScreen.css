@@ -1,0 +1,430 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.camera-screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0b0f1c;
+  color: #f1f5f9;
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top, rgba(59, 130, 246, 0.08) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.camera-preview-container {
+  flex: 1;
+  position: relative;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.camera-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-preview-container--loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loading-spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.spinner-ring {
+  width: 48px;
+  height: 48px;
+  border: 3px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.spinner-ring:nth-child(2) {
+  width: 64px;
+  height: 64px;
+  animation-duration: 1.2s;
+  animation-direction: reverse;
+}
+
+.spinner-ring:nth-child(3) {
+  width: 80px;
+  height: 80px;
+  animation-duration: 1.6s;
+}
+
+.camera-preview-container--loading p {
+  position: relative;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+}
+
+.loading-text {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+}
+
+.error-banner {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  transform: translateY(-50%);
+  background: rgba(239, 68, 68, 0.95);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  z-index: 15;
+  backdrop-filter: blur(8px);
+  max-width: 45%;
+}
+
+.error-banner p {
+  font-size: 0.875rem;
+  margin-bottom: 8px;
+}
+
+.error-banner .btn-link {
+  width: 100%;
+}
+
+.connection-indicator {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  color: white;
+  z-index: 10;
+}
+
+.connection-indicator--idle {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.connection-indicator--pairing,
+.connection-indicator--connecting,
+.connection-indicator--sending {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.connection-indicator--error {
+  color: #fca5a5;
+}
+
+.connection-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.connection-indicator--idle .connection-dot {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.connection-indicator--pairing .connection-dot,
+.connection-indicator--connecting .connection-dot {
+  background: #f59e0b;
+}
+
+.connection-indicator--paired .connection-dot,
+.connection-indicator--connected .connection-dot {
+  background: #22c55e;
+}
+
+.connection-indicator--sending .connection-dot {
+  background: #ef4444;
+}
+
+.connection-indicator--error .connection-dot {
+  background: #ef4444;
+}
+
+.camera-label {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  z-index: 10;
+}
+
+.camera-label .device-name {
+  display: block;
+  font-size: 0.625rem;
+  opacity: 0.7;
+  margin-top: 2px;
+}
+
+.device-selector-trigger {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  backdrop-filter: blur(8px);
+  z-index: 20;
+}
+
+.camera-preview-container:hover .device-selector-trigger,
+.device-selector-trigger:focus {
+  opacity: 1;
+}
+
+.device-selector-trigger:hover {
+  background: rgba(30, 41, 59, 0.8);
+}
+
+.device-selector-trigger svg {
+  width: 14px;
+  height: 14px;
+}
+
+.device-selector-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.device-selector {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  max-width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.device-selector h3 {
+  font-size: 1rem;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.device-list {
+  list-style: none;
+  margin-bottom: 12px;
+}
+
+.device-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.device-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.device-item--selected {
+  background: rgba(59, 130, 246, 0.2);
+  border-color: #3b82f6;
+}
+
+.device-item .device-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  color: white;
+}
+
+.device-item .device-label {
+  flex: 1;
+  font-size: 0.875rem;
+  color: white;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.device-item .device-name {
+  font-size: 0.625rem;
+  opacity: 0.6;
+  margin-top: 2px;
+  display: block;
+}
+
+.device-selector .close-btn {
+  margin-top: 8px;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  padding: 16px 0;
+}
+
+.controls .btn {
+  flex: 1;
+}
+
+.camera-switch-btn {
+  position: relative;
+}
+
+.live-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: rgba(239, 68, 68, 0.9);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  z-index: 10;
+}
+
+.status-info {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.status-info p {
+  font-size: 0.875rem;
+}
+
+.status-info p.text-live {
+  color: #ef4444;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+.watermark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.4);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.watermark .watermark-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  margin-right: 4px;
+  vertical-align: middle;
+}
+
+.watermark--live {
+  color: rgba(239, 68, 68, 0.9);
+}
+
+.watermark--live .watermark-dot {
+  background: rgba(239, 68, 68, 0.9);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .controls {
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .controls .btn {
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .error-banner {
+    top: auto;
+    bottom: 80px;
+    right: 8px;
+    left: 8px;
+    max-width: none;
+    transform: none;
+  }
+
+  .device-selector {
+    max-width: 100%;
+    max-height: 80vh;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": ["node"],
+    "noEmit": true
+  },
+  "include": ["src/main/**/*.ts"],
+  "exclude": [
+    "src/main/preload.ts",
+    "src/main/signaling.ts",
+    "src/main/signaling/**",
+    "src/main/camera.ts",
+    "src/main/peer.ts",
+    "src/main/sessions.ts"
+  ]
+}

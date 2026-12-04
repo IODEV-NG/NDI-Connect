@@ -1,0 +1,82 @@
+.pairing-input {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.pairing-digit {
+  width: 48px;
+  height: 52px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #f1f5f9;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  transition: all 0.15s ease;
+  caret-color: transparent;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.pairing-digit::-webkit-outer-spin-button,
+.pairing-digit::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pairing-digit:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.pairing-digit--focused {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.pairing-digit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pairing-input--completed {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.pairing-code {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #3b82f6;
+  font-family: monospace;
+  letter-spacing: 0.2em;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .pairing-digit {
+    width: 40px;
+    height: 44px;
+    font-size: 1.25rem;
+  }
+
+  .pairing-input {
+    gap: 6px;
+  }
+}

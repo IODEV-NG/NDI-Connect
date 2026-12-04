@@ -1,0 +1,34 @@
+node_modules/
+dist/
+out/
+build/
+*.tsbuildinfo
+.DS_Store
+.env
+.env.local
+*.log
+coverage/
+.idea/
+.vscode/
+*.pem
+*.key
+*.crt
+apps/desktop/release/
+apps/mobile/dist/
+apps/signaling/dist/
+packages/shared/dist/
+# Code-signing material, local secrets and generated release output.
+# (Installer icons live in apps/desktop/build-resources/ and are tracked.)
+*.pfx
+*.p12
+*.cer
+*.jks
+*.keystore
+.env.*
+!.env.example
+desktop-secret
+sim-output/
+release/
+
+# Dangling symlink to a file outside the repo (local tooling artefact)
+.pnpm-shrinkwrap.yaml

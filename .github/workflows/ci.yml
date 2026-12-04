@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  push:
+    branches: [main, next]
+  pull_request:
+    branches: [main, next]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# Every step is required: there is no continue-on-error anywhere, so a failing
+# check fails the run.
+jobs:
+  verify:
+    name: Verify (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    env:
+      # A missing openssl must fail the TLS tests, not silently skip them.
+      IODEV_REQUIRE_OPENSSL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4        # version comes from package.json "packageManager"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - name: Make Git's openssl available (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: Add-Content -Path $env:GITHUB_PATH -Value 'C:\Program Files\Git\usr\bin'
+      - run: pnpm install --frozen-lockfile
+      - name: Type-check
+        run: pnpm typecheck:ci
+      - name: Tests
+        run: pnpm test:ci
+      - name: Build apps
+        run: pnpm build:app
+      - name: Signaling production build and start
+        run: pnpm --filter @iodev/signaling verify:start
+
+  package-windows:
+    name: Package Windows (installer + ZIP)
+    needs: verify
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build and package
+        run: pnpm package:win
+      - name: Locate build outputs
+        shell: pwsh
+        run: |
+          $release = Join-Path $env:GITHUB_WORKSPACE 'apps/desktop/release'
+          $installer = (Get-ChildItem $release -Filter 'NDI-Connect-Setup-*.exe').FullName
+          $zip = (Get-ChildItem $release -Filter 'NDI-Connect-*-win-x64.zip').FullName
+          if (-not $installer -or -not $zip) { throw "installer or zip missing in $release" }
+          "INSTALLER=$installer" | Add-Content $env:GITHUB_ENV
+          "ZIPFILE=$zip" | Add-Content $env:GITHUB_ENV
+      - name: Verify packaged contents (static)
+        run: >
+          node scripts/verify-package.mjs
+          --resources apps/desktop/release/win-unpacked/resources
+          --zip "$env:ZIPFILE"
+        shell: pwsh
+      - name: Smoke test - unpacked app
+        run: node scripts/smoke-packaged.mjs --exe "apps/desktop/release/win-unpacked/IODEV NDI Connect.exe"
+      - name: Smoke test - ZIP extracted to a folder with spaces
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'NDI Connect zip test'
+          Expand-Archive -Path $env:ZIPFILE -DestinationPath $dir
+          node scripts/smoke-packaged.mjs --exe (Join-Path $dir 'IODEV NDI Connect.exe')
+          if ($LASTEXITCODE -ne 0) { throw 'ZIP smoke test failed' }
+      - name: Smoke test - silent install, run, uninstall
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'NDI Connect installed'
+          Start-Process -FilePath $env:INSTALLER -ArgumentList '/S', "/D=$dir" -Wait
+          $exe = Join-Path $dir 'IODEV NDI Connect.exe'
+          if (-not (Test-Path $exe)) { throw "installer did not install $exe" }
+          # A silent install may start the app itself; the smoke test needs the ports free.
+          Get-Process -Name 'IODEV NDI Connect' -ErrorAction SilentlyContinue | Stop-Process -Force
+          Start-Sleep -Seconds 3
+          node scripts/smoke-packaged.mjs --exe $exe
+          if ($LASTEXITCODE -ne 0) { throw 'installed-app smoke test failed' }
+          $uninstaller = Join-Path $dir 'Uninstall IODEV NDI Connect.exe'
+          Start-Process -FilePath $uninstaller -ArgumentList '/S', "_?=$dir" -Wait
+          if (Test-Path $exe) { throw 'uninstall left the executable behind' }
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem apps/desktop/release/*.exe, apps/desktop/release/*.zip |
+            ForEach-Object { "$((Get-FileHash $_ -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } |
+            Set-Content apps/desktop/release/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-distribution
+          if-no-files-found: error
+          path: |
+            apps/desktop/release/*.exe
+            apps/desktop/release/*.zip
+            apps/desktop/release/SHA256SUMS.txt

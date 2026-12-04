@@ -1,0 +1,32 @@
+{
+  "name": "ndi-connect",
+  "version": "0.1.0",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "concurrently -n signaling,desktop,mobile -c cyan,yellow,green \"pnpm --filter @iodev/signaling dev\" \"pnpm --filter @iodev/desktop dev\" \"pnpm --filter @iodev/mobile dev\"",
+    "dev:signaling": "pnpm --filter @iodev/signaling dev",
+    "dev:desktop": "pnpm --filter @iodev/desktop dev",
+    "dev:mobile": "pnpm --filter @iodev/mobile dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "clean": "pnpm -r run clean 2>/dev/null || true",
+    "certs:dev": "node scripts/dev-certs.mjs",
+    "sync:mobile": "pnpm --filter @iodev/mobile build && node scripts/sync-mobile.mjs",
+    "test:ci": "pnpm --filter @iodev/signaling test && pnpm --filter @iodev/desktop test:unit && pnpm --filter @iodev/mobile test:unit && pnpm --filter @iodev/android-spike spike:test && node --test scripts/windows/test/*.test.mjs scripts/android/test/*.test.mjs",
+    "typecheck:ci": "pnpm -r typecheck && pnpm --filter @iodev/desktop typecheck:unit && pnpm --filter @iodev/mobile typecheck:unit",
+    "build:app": "pnpm --filter @iodev/mobile build && pnpm --filter @iodev/desktop build",
+    "package:win": "pnpm build:app && pnpm --filter @iodev/desktop package:win",
+    "verify:package": "node scripts/verify-package.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=10"
+  },
+  "packageManager": "pnpm@11.15.0"
+}

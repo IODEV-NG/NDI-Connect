@@ -1,0 +1,161 @@
+/*
+ * Additions to apps/mobile's Phone.css for the spike's connect screen. Layout and
+ * base classes come from Phone.css; its --p-* tokens are dark only, so this file
+ * adds the few missing tokens and a light set, both scoped to .connect-screen.
+ * The theme follows the system (the app has no theme selector).
+ */
+.connect-screen {
+  color-scheme: dark;
+  --c-field-border: #9aa4b2;
+  --c-on-accent: #04101f;
+  --c-accent-pressed: #2f86e8;
+  --c-disabled-bg: #12161c;
+  --c-disabled-text: #9aa4b2;
+  --c-warn-text: #f0c866;
+  --c-warn-bg: #12161c;
+  --c-warn-border: #e0a62a;
+  --c-bad-text: #ff9a9b;
+  --c-bad-bg: #12161c;
+  --c-bad-border: #ea5455;
+}
+
+@media (prefers-color-scheme: light) {
+  .connect-screen {
+    color-scheme: light;
+    --p-bg: #f4f6fa;
+    --p-surface: #ffffff;
+    --p-border: #c3ccd8;
+    --p-text: #111827;
+    --p-muted: #4b5563;
+    --p-accent: #1d4ed8;
+    --c-field-border: #6b7280;
+    --c-on-accent: #ffffff;
+    --c-accent-pressed: #1e3a8a;
+    --c-disabled-bg: #e2e6ed;
+    --c-disabled-text: #3f4a5a;
+    --c-warn-text: #6f4400;
+    --c-warn-bg: #fff4d6;
+    --c-warn-border: #a15c00;
+    --c-bad-text: #8f1219;
+    --c-bad-bg: #ffecec;
+    --c-bad-border: #c62828;
+  }
+}
+
+/*
+ * The page itself never scrolls (global CSS hides overflow), so this container
+ * must. height: 100% follows the WebView when the keyboard resizes it.
+ */
+.phone.connect-screen {
+  height: 100%;
+}
+.connect-screen > * {
+  flex-shrink: 0;
+}
+
+.connect-screen .phone-input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  border: 2px solid var(--c-field-border);
+  -webkit-text-fill-color: var(--p-text);
+  caret-color: var(--p-accent);
+}
+.connect-screen .phone-input::placeholder {
+  color: var(--p-muted);
+  -webkit-text-fill-color: var(--p-muted);
+  opacity: 1;
+}
+.connect-screen .phone-input[aria-invalid="true"] {
+  border-color: var(--c-bad-border);
+}
+.connect-screen ::selection {
+  background: var(--p-accent);
+  color: var(--c-on-accent);
+  -webkit-text-fill-color: var(--c-on-accent);
+}
+
+.connect-screen .phone-btn--primary {
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--c-on-accent);
+}
+.connect-screen .phone-btn--primary:active:not(:disabled) {
+  background: var(--c-accent-pressed);
+  border-color: var(--c-accent-pressed);
+}
+/* Solid colours instead of Phone.css's 45% opacity, so the label stays readable. */
+.connect-screen .phone-btn--primary:disabled {
+  opacity: 1;
+  background: var(--c-disabled-bg);
+  border-color: var(--c-field-border);
+  color: var(--c-disabled-text);
+}
+
+.connect-screen .connect-info {
+  border-color: var(--c-field-border);
+  color: var(--p-text);
+}
+.connect-screen .phone-banner--warn {
+  border-color: var(--c-warn-border);
+  background: var(--c-warn-bg);
+  color: var(--c-warn-text);
+}
+.connect-screen .phone-banner--bad {
+  border-color: var(--c-bad-border);
+  background: var(--c-bad-bg);
+  color: var(--c-bad-text);
+}
+
+/*
+ * "Change desktop" reloads the app, so it is hidden whenever the phone holds a
+ * camera session: the camera stage (preview, live, reconnecting) and the waiting
+ * screen. The user leaves with the app's own Stop and Leave buttons first.
+ */
+.phone--stage ~ .change-desktop,
+.phone[aria-labelledby="wait-heading"] ~ .change-desktop {
+  display: none;
+}
+
+/*
+ * Also hidden while a pairing attempt is being processed: the pairing screen
+ * disables its inputs for exactly that time and re-enables them if it fails.
+ * Kept as its own rule: a WebView without :has() (before Chrome 105) drops only
+ * this one and still shows the button there.
+ */
+.phone--pairing:has(.phone-input:disabled) ~ .change-desktop {
+  display: none;
+}
+
+/*
+ * Screens that do show it start below a row reserved for it, so it covers
+ * nothing, even when they scroll. The inset term is 0 today (Capacitor pads the
+ * WebView natively) and takes effect if viewport-fit=cover is ever added.
+ */
+#root > .phone:not(.phone--stage):not(.connect-screen):not([aria-labelledby="wait-heading"]) {
+  margin-top: calc(max(4px, env(safe-area-inset-top, 0px)) + 48px);
+  height: calc(100% - (max(4px, env(safe-area-inset-top, 0px)) + 48px));
+  padding-top: 8px;
+}
+
+/* Floats over the camera app, which is dark, so it uses the dark tokens. */
+.phone-btn.change-desktop {
+  position: fixed;
+  top: max(4px, env(safe-area-inset-top));
+  right: 4px;
+  z-index: 9999;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: var(--p-surface);
+  border-color: var(--p-muted);
+  color: var(--p-text);
+}
+.phone-btn.change-desktop:active {
+  background: var(--p-border);
+}
+.phone-btn.change-desktop:focus-visible {
+  outline: 3px solid var(--p-accent);
+  outline-offset: 2px;
+}

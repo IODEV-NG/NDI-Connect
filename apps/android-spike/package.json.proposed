@@ -1,0 +1,19 @@
+{
+  "name": "@iodev/android-spike",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "ISOLATED Capacitor Android proof of concept. Not part of the product, CI or the PWA.",
+  "scripts": {
+    "spike:web": "pnpm --filter @iodev/mobile exec vite build --config ../android-spike/vite.config.mjs",
+    "spike:sync": "pnpm spike:web && cap sync android",
+    "spike:test": "node ../../scripts/run-unit-tests.mjs --tsconfig tsconfig.json test/*.test.ts"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.2"
+  }
+}

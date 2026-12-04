@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">NDI Connect Spike</string>
+    <string name="title_activity_main">NDI Connect Spike</string>
+    <string name="package_name">ng.iodev.ndiconnect.spike</string>
+    <string name="custom_url_scheme">ng.iodev.ndiconnect.spike</string>
+</resources>
